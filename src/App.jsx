@@ -1,9 +1,16 @@
 import React from 'react'
+import Login from './components/Login'
+import Register from './components/Register'
+import Auth from "./components/Auth";
 
 const App = () => {
   return (
-<h1 className='text-2xl font-bold underline'>welcome to my MacFolio</h1>
-  )
-}
+    <div>
+      <Login />
+      <Register />
+      <Auth />
+    </div>
+  );
+};
 
 export default App
