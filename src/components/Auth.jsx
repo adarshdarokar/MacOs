@@ -51,9 +51,14 @@ const Auth = () => {
       }
 
       const data = await res.json();
-      console.log("✅ Data received:", data);
 
       setMessage(data.message);
+
+      if (data.success && isLogin) {
+        localStorage.setItem("token", data.token);
+          window.location.href = "/dashboard";
+
+      }
 
       if (data.success && !isLogin) {
         setIsLogin(true);
@@ -61,7 +66,6 @@ const Auth = () => {
 
       setEmail("");
       setPassword("");
-
     } catch (err) {
       console.log("💥 ERROR:", err);
       setMessage("Server error / backend not running");

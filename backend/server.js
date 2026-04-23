@@ -3,6 +3,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 require("dotenv").config();
+const jwt = require("jsonwebtoken");
 
 const app = express();
 
@@ -96,9 +97,17 @@ app.post("/login", async (req, res) => {
       });
     }
 
+const token = jwt.sign(
+  { id: user._id },
+  process.env.JWT_TOKEN,
+    { expiresIn: "1d" }
+);
+
+    
     res.json({
       success: true,
       message: "Login successful",
+       token,
     });
 
   } catch (err) {
