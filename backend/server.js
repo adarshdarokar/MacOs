@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 require("dotenv").config();
 const jwt = require("jsonwebtoken");
+const authMiddleware = require("./middleware/auth");
 
 const app = express();
 
@@ -25,7 +26,22 @@ app.get("/", (req, res) => {
   res.send("API running...");
 });
 
+app.get("/profile", authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select("-password");
 
+    res.json({
+      success: true,
+      user,
+    });
+
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+    });
+  }
+}); 
 // ================= REGISTER =================
 app.post("/register", async (req, res) => {
   try {
