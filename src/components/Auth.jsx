@@ -45,19 +45,19 @@ const Auth = () => {
 
       console.log("📥 Raw response:", res);
 
-      // 🔥 check if response ok
-      if (!res.ok) {
-        throw new Error("Server not responding properly");
-      }
-
+      // 🔥 पहले JSON parse करो
       const data = await res.json();
+
+      // 🔥 response ok check (better message)
+      if (!res.ok) {
+        return setMessage(data.message || "Server error");
+      }
 
       setMessage(data.message);
 
       if (data.success && isLogin) {
         localStorage.setItem("token", data.token);
-          window.location.href = "/dashboard";
-
+        window.location.href = "/dashboard";
       }
 
       if (data.success && !isLogin) {
@@ -66,6 +66,7 @@ const Auth = () => {
 
       setEmail("");
       setPassword("");
+
     } catch (err) {
       console.log("💥 ERROR:", err);
       setMessage("Server error / backend not running");
